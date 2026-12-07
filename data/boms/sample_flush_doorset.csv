@@ -1,0 +1,14 @@
+cost_centre,item,unit_cost,rate,dept,price_group,notes
+Material,Board (sample),20000,2.5,Factory,boards,SAMPLE FIGURES ONLY - replace with your own costing
+Material,Edge tape (sample),10000,0.5,Factory,edge_adhesive_foam,
+Material,Adhesive (sample),8000,0.25,Factory,edge_adhesive_foam,
+Material,Lockset (sample),15000,1,Site,hardware,
+Material,Hinges (sample),2000,1.5,Site,hardware,
+Material,Screws and pins (sample),6000,1/10,Site,hardware,1 box covers 10 doors
+Material,Expanding foam (sample),4000,1,Site,edge_adhesive_foam,
+Labour,Fabrication (sample),8000,1,Factory,labour_fuel,
+Labour,Installation (sample),8000,1,Site,labour_fuel,
+Overheads,Generator fuel (sample),1000,2,Factory,labour_fuel,
+Supervision,Supervision (sample),40000,1/10,Site,labour_fuel,
+Transportation,Factory to site (sample),30000,1/10,Site,labour_fuel,
+Contingencies,Sundries (sample),1000,1,Site,other,
