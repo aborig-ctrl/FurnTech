@@ -1,0 +1,9 @@
+{
+  "name": "Sample pricing, no escalation (illustrative)",
+  "escalation": {},
+  "contingency": 0.0,
+  "markup": 0.20,
+  "round_to": 5000,
+  "vat_rate": 0.075,
+  "volume_discounts": []
+}

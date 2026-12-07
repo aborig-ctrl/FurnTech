@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "furntech"
+version = "0.1.0"
+description = "Pricing, quotation and job tracking tools for Ab-Original PVC / FurnTech"
+requires-python = ">=3.10"
+dependencies = [
+    "python-docx>=1.1",
+    "reportlab>=4.0",
+    "openpyxl>=3.1",
+    "pillow>=10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+furntech = "furntech.cli:main"
+
+[tool.setuptools]
+packages = ["furntech"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

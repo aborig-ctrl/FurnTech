@@ -1,0 +1,19 @@
+{
+  "name": "Sample pricing (illustrative)",
+  "notes": "Illustrative values only. Keep your real pricing files outside this public repository.",
+  "escalation": {
+    "boards": 0.25,
+    "edge_adhesive_foam": 0.10,
+    "labour_fuel": 0.10,
+    "hardware": 0.05,
+    "other": 0.0
+  },
+  "contingency": 0.05,
+  "markup": 0.20,
+  "round_to": 5000,
+  "vat_rate": 0.075,
+  "volume_discounts": [
+    {"min_units": 11, "discount": 0.05},
+    {"min_units": 31, "discount": 0.10}
+  ]
+}
