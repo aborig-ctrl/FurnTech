@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding leather</title>
+<meta name="claude:search" content="An illustrated guide to leather for furniture buyers and makers: how one hide is split into full-grain, top-grain, split and bonded leather, what the tannery and the finish coat change, and the checks you can run on a showroom floor. Interactive cross-section of a hide, a grain comparison that exposes embossed repeats, a scratch test, and a ten-year wear timeline. Also called a leather grades explainer or a leather buying guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+/* Walnut & Gold, Ab-Original PVC. Layout: one 66ch reading column centred in a
+   wider page, with canvas figures breaking out to the full width. Single theme
+   on purpose, so the leather samples sit on tannery dark rather than on paper. */
+:root{
+  --ink:#140f0a;
+  --panel:#211910;
+  --panel-2:#2c2016;
+  --gold:#c8982f;
+  --gold-soft:rgba(200,152,47,.14);
+  --ivory:#f1e7d6;
+  --muted:#a08f78;
+  --oxblood:#9b4130;
+  --rule:rgba(200,152,47,.26);
+  --hair:rgba(241,231,214,.12);
+  --display:"Playfair Display","Iowan Old Style",Georgia,serif;
+  --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--ink);
+  color:var(--ivory);
+  font-family:var(--body);
+  font-weight:300;
+  font-size:17px;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(1200px 520px at 50% -180px,rgba(200,152,47,.10),transparent 70%),
+    radial-gradient(900px 400px at 110% 40%,rgba(155,65,48,.07),transparent 70%);
+  background-attachment:fixed;
+}
+.page{max-width:1000px;margin:0 auto;padding:0 20px}
+.col{max-width:66ch;margin-inline:auto}
+::selection{background:rgba(200,152,47,.3)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px}
+
+h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.6rem,8vw,4.6rem);line-height:.98;letter-spacing:-.02em;font-weight:800}
+h2{font-size:clamp(1.6rem,4.2vw,2.3rem);line-height:1.1;letter-spacing:-.01em}
+h3{font-size:1.12rem;line-height:1.3;letter-spacing:0}
+p{margin:0 0 1.05em}
+a{color:var(--gold);text-underline-offset:3px}
+strong{font-weight:700;color:#fff6e6}
+em{font-style:italic}
+.num{font-variant-numeric:tabular-nums}
+
+/* brand devices: gold caps label, section rule, diamond ornament */
+.label{
+  font-size:.66rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 .5rem;
+}
+.sechead{margin:0 0 1.6rem;padding-top:.2rem}
+.sechead h2{position:relative;padding-bottom:.7rem}
+.sechead h2::after{
+  content:"";position:absolute;left:0;bottom:0;width:72px;height:2px;background:var(--gold);
+}
+.ornament{display:flex;align-items:center;gap:14px;margin:4.2rem 0;color:var(--rule)}
+.ornament::before,.ornament::after{content:"";flex:1;height:1px;background:var(--rule)}
+.ornament span{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);opacity:.85}
+
+/* masthead */
+.masthead{padding:clamp(3.4rem,10vw,6.4rem) 0 0}
+.eyebrow{
+  font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);
+  font-weight:500;margin:0 0 1.5rem;
+}
+.eyebrow b{color:var(--gold);font-weight:700}
+.standfirst{
+  font-size:clamp(1.08rem,2.6vw,1.34rem);line-height:1.5;color:#e4d6bd;font-weight:300;
+  margin:1.6rem 0 0;max-width:46ch;
+}
+.standfirst b{font-weight:500;color:#fff6e6}
+.byline{
+  display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:2.2rem 0 0;padding-top:1.1rem;
+  border-top:1px solid var(--hair);font-size:.8rem;color:var(--muted);letter-spacing:.02em;
+}
+
+/* the key: four grades, visible at rest */
+.ladder{display:grid;gap:10px;margin:3.4rem 0 0;grid-template-columns:repeat(4,1fr)}
+.rung{
+  background:var(--panel);border:1px solid var(--hair);border-top:2px solid var(--rc,var(--gold));
+  border-radius:3px;padding:14px 14px 15px;display:flex;flex-direction:column;gap:7px;min-width:0;
+}
+.rung .r-n{font-family:var(--display);font-size:.78rem;color:var(--muted);letter-spacing:.04em}
+.rung h3{font-size:1.02rem}
+.rung p{margin:0;font-size:.84rem;line-height:1.45;color:var(--muted)}
+.rung .r-life{
+  margin-top:auto;padding-top:9px;border-top:1px solid var(--hair);
+  font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--rc,var(--gold));font-weight:700;
+}
+@media(max-width:860px){.ladder{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){.ladder{grid-template-columns:1fr}}
+
+/* figures */
+figure{margin:0}
+.fig{margin:2.6rem 0 3rem}
+.fig-frame{
+  background:linear-gradient(180deg,var(--panel-2),var(--panel));
+  border:1px solid var(--hair);border-radius:4px;padding:18px 18px 16px;position:relative;
+}
+.fig canvas{display:block;width:100%;touch-action:none}
+figcaption{font-size:.82rem;line-height:1.5;color:var(--muted);margin-top:.9rem}
+figcaption b{color:#e4d6bd;font-weight:500}
+.fig-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  margin:0 0 14px;flex-wrap:wrap;
+}
+.fig-head .label{margin:0}
+.hint{font-size:.74rem;color:var(--muted);letter-spacing:.04em}
+
+/* controls */
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{
+  font:inherit;font-size:.82rem;font-weight:500;letter-spacing:.01em;
+  background:transparent;color:var(--muted);border:1px solid var(--hair);
+  border-radius:2px;padding:7px 13px;cursor:pointer;transition:background .16s,color .16s,border-color .16s;
+}
+.seg button:hover{color:var(--ivory);border-color:var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--gold);color:#191006;border-color:var(--gold);font-weight:700}
+.slider-row{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.slider-row label{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;flex:1;min-width:150px;height:22px;background:transparent;cursor:pointer;
+}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--rule)}
+input[type=range]::-moz-range-track{height:2px;background:var(--rule)}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:15px;height:15px;border-radius:50%;
+  background:var(--gold);margin-top:-6.5px;border:0;
+}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--gold);border:0}
+.readout{
+  display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:16px;padding-top:14px;
+  border-top:1px solid var(--hair);font-size:.86rem;
+}
+.readout dt{color:var(--muted);letter-spacing:.04em;font-size:.76rem;text-transform:uppercase;padding-top:2px}
+.readout dd{margin:0;color:#e9dcc6}
+.readout dd b{color:var(--gold);font-weight:700}
+
+/* panels */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:2.4rem 0}
+@media(max-width:700px){.pair{grid-template-columns:1fr}}
+.panel{
+  background:var(--panel);border:1px solid var(--hair);border-radius:3px;padding:20px;
+  border-left:2px solid var(--pc,var(--gold));
+}
+.panel h3{margin-bottom:.45rem}
+.panel .sub{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--pc,var(--gold));font-weight:700;margin:0 0 .9rem}
+.panel p:last-child{margin-bottom:0}
+.panel p{font-size:.92rem}
+.spec{display:flex;gap:10px;font-size:.84rem;color:var(--muted);margin:.5rem 0 0;padding-top:.6rem;border-top:1px solid var(--hair)}
+.spec b{color:#e9dcc6;font-weight:500}
+
+/* numbered steps (brand terms panel) */
+.steps{list-style:none;counter-reset:s;margin:2.2rem 0;padding:0;display:grid;gap:2px}
+.steps li{
+  counter-increment:s;background:var(--panel);border:1px solid var(--hair);
+  padding:18px 20px 18px 66px;position:relative;
+}
+.steps li::before{
+  content:"0" counter(s);position:absolute;left:20px;top:17px;
+  font-family:var(--display);font-size:1.02rem;color:var(--gold);font-weight:700;
+}
+.steps li:first-child{border-radius:3px 3px 0 0}
+.steps li:last-child{border-radius:0 0 3px 3px}
+.steps h3{margin-bottom:.3rem}
+.steps p{margin:0;font-size:.92rem;color:#d9cbb2}
+.steps .tag{
+  display:inline-block;margin-left:.6rem;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold);border:1px solid var(--rule);border-radius:2px;padding:1px 7px;vertical-align:.14em;font-weight:700;
+}
+
+/* table */
+.tablewrap{overflow-x:auto;margin:2.4rem 0;border:1px solid var(--hair);border-radius:3px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.88rem}
+caption{text-align:left;font-size:.76rem;color:var(--muted);padding:0 0 .7rem;letter-spacing:.04em}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--hair);vertical-align:top}
+thead th{
+  background:#3a2a1a;color:var(--ivory);font-weight:700;font-size:.72rem;
+  letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--rule);
+}
+tbody tr:nth-child(odd){background:rgba(241,231,214,.025)}
+tbody tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody th{font-weight:500;color:#fff6e6;white-space:nowrap}
+
+/* checks grid */
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:2.4rem 0}
+@media(max-width:700px){.checks{grid-template-columns:1fr}}
+.check{background:var(--panel);border:1px solid var(--hair);border-radius:3px;padding:18px 20px}
+.check .label{font-size:.62rem}
+.check h3{margin-bottom:.4rem;font-size:1.05rem}
+.check p{margin:0;font-size:.89rem;color:#d9cbb2}
+.check p+p{margin-top:.6rem}
+.verdict{display:block;margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(--hair);font-size:.82rem;color:var(--muted)}
+.verdict b{color:var(--gold);font-weight:700}
+
+/* care */
+.care{list-style:none;margin:2.2rem 0;padding:0;display:grid;gap:11px}
+.care li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;font-size:.93rem;color:#d9cbb2}
+.care li::before{
+  content:"";width:7px;height:7px;margin-top:.52em;background:var(--gold);transform:rotate(45deg);
+}
+.care b{color:#fff6e6;font-weight:500}
+
+/* pull quote / note panel (brand parchment panel) */
+.note{
+  background:rgba(200,152,47,.06);border-left:2px solid var(--gold);border-radius:0 3px 3px 0;
+  padding:18px 22px;margin:2.4rem 0;font-size:.95rem;color:#e4d6bd;
+}
+.note p:last-child{margin-bottom:0}
+.note .label{margin-bottom:.4rem}
+
+footer{
+  margin-top:5rem;padding:2.4rem 0 3.4rem;border-top:1px solid var(--hair);
+  font-size:.82rem;color:var(--muted);
+}
+footer b{color:#e4d6bd;font-weight:500}
+footer .sig{margin-top:1.4rem;font-family:var(--display);font-size:.94rem;color:var(--ivory)}
+footer .sig span{display:block;font-family:var(--body);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:.25rem}
+
+
+/* canvas figure heights */
+#xsec{height:300px}
+#grain{height:300px}
+#scratch{height:200px}
+#wear{height:250px}
+@media(max-width:620px){
+  #xsec{height:260px}
+  #grain{height:240px}
+  #scratch{height:180px}
+  #wear{height:330px}
+}
+.fig-frame{overflow:hidden}
+#fig-grain canvas,#fig-scratch canvas{cursor:ew-resize}
+#fig-scratch canvas{cursor:crosshair}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="masthead">
+    <div class="col">
+      <p class="eyebrow"><b>Ab-Original PVC</b> &nbsp;·&nbsp; Furniture materials</p>
+      <h1>Understanding<br>leather</h1>
+      <p class="standfirst">One hide. Four products sold under four names, with a <b>five-fold spread in price and a ten-fold spread in how long they last</b>. Nearly all of the difference is decided in a few seconds at the splitting machine.</p>
+      <p class="byline">
+        <span>For anyone specifying or buying upholstery</span>
+        <span>8 minute read</span>
+        <span>Four figures you can play with</span>
+      </p>
+    </div>
+
+    <div class="ladder">
+      <article class="rung" style="--rc:#d9a93c">
+        <span class="r-n">01</span>
+        <h3>Full-grain</h3>
+        <p>The outer surface of the hide, untouched. Strongest fibres, visible scars, builds a patina.</p>
+        <span class="r-life">20–40 years</span>
+      </article>
+      <article class="rung" style="--rc:#b98b57">
+        <span class="r-n">02</span>
+        <h3>Top-grain</h3>
+        <p>Same layer, sanded flat to remove blemishes, then re-stamped with a grain pattern.</p>
+        <span class="r-life">10–20 years</span>
+      </article>
+      <article class="rung" style="--rc:#8a7a63">
+        <span class="r-n">03</span>
+        <h3>Split</h3>
+        <p>What is left underneath. No grain layer at all. Usually sold as &ldquo;genuine leather&rdquo;.</p>
+        <span class="r-life">5–8 years</span>
+      </article>
+      <article class="rung" style="--rc:#9b4130">
+        <span class="r-n">04</span>
+        <h3>Bonded</h3>
+        <p>Leather dust glued to a fabric backing with polyurethane. A tenth to a fifth real leather.</p>
+        <span class="r-life">2–5 years</span>
+      </article>
+    </div>
+  </header>
+
+  <div class="ornament"><span></span></div>
+
+  <section class="col sechead">
+    <p class="label">The cut</p>
+    <h2>One hide, four products</h2>
+  </section>
+
+  <div class="col">
+    <p>A cleaned cattle hide arrives at the splitting machine about <strong>4 mm thick</strong>. It is not one material. The top fifth or so &mdash; the part that carried hair &mdash; is a dense mat of fine fibres woven tight in every direction. That is the <em>grain layer</em>, and it is the only part of the hide with real tensile strength. Below it the fibres loosen, lengthen and run more vertically. That is the <em>corium</em>: thick, soft, fibrous, and weak.</p>
+    <p>Upholstery needs a consistent <strong>0.9&ndash;1.4 mm</strong>. So the hide is split. Where the blade goes, and what happens to the surface afterwards, is the whole story.</p>
+  </div>
+
+  <figure class="fig" id="fig-cut">
+    <div class="fig-frame">
+      <div class="fig-head">
+        <p class="label">Figure 1 &nbsp;·&nbsp; Cross-section of one hide</p>
+        <p class="hint">Pick a grade</p>
+      </div>
+      <canvas id="xsec" height="300" aria-label="Animated cross-section of a cattle hide showing which layer each leather grade is cut from"></canvas>
+      <div class="seg" role="group" aria-label="Leather grade" style="margin-top:14px">
+        <button type="button" data-mode="full" aria-pressed="true">Full-grain</button>
+        <button type="button" data-mode="top" aria-pressed="false">Top-grain</button>
+        <button type="button" data-mode="split" aria-pressed="false">Split</button>
+        <button type="button" data-mode="bonded" aria-pressed="false">Bonded</button>
+      </div>
+      <dl class="readout" id="cutRead">
+        <dt>Taken from</dt><dd data-k="from"></dd>
+        <dt>Surface</dt><dd data-k="surface"></dd>
+        <dt>Costs you</dt><dd data-k="cost"></dd>
+      </dl>
+    </div>
+    <figcaption><b>Depth is to scale.</b> The grain layer is only the top 0.8 mm of the hide, and it is the part that decides whether the leather survives twenty years of being sat on.</figcaption>
+  </figure>
+
+  <div class="col">
+    <p>Notice what happens at <strong>top-grain</strong>. The sanding removes between a tenth and three tenths of a millimetre &mdash; the tightest, strongest fibres in the whole hide &mdash; because that is where the scars and insect bites are. What goes back on is a pigment coat and an embossed pattern pressed in under heat. The result is flawless, wipes clean, and has lost the thing that made it last.</p>
+  </div>
+
+  <div class="ornament"><span></span></div>
+
+  <section class="col sechead">
+    <p class="label">The surface</p>
+    <h2>Reading the grain</h2>
+  </section>
+
+  <div class="col">
+    <p>A real grain surface is a record of an animal's life, and it never repeats. Hair follicles sit in irregular clusters of two and three. Growth wrinkles run across the neck. There are healed scratches, insect bites, and a looser, more open pore around the belly than along the back.</p>
+    <p>An embossed grain is a steel plate pressed into the leather. It is a <strong>tile</strong>. Drag the handle below and look for the moment the pattern starts to repeat.</p>
+  </div>
+
+  <figure class="fig" id="fig-grain">
+    <div class="fig-frame">
+      <div class="fig-head">
+        <p class="label">Figure 2 &nbsp;·&nbsp; Natural grain against embossed grain</p>
+        <p class="hint">Drag across the sample</p>
+      </div>
+      <canvas id="grain" height="300" aria-label="Side by side comparison of natural leather grain and embossed grain, wiped between by a draggable divider"></canvas>
+      <div class="slider-row">
+        <label for="grainWipe">Wipe</label>
+        <input id="grainWipe" type="range" min="4" max="96" value="46" step="0.5" aria-describedby="grainHelp">
+        <div class="seg"><button type="button" id="gridBtn" aria-pressed="false">Show the repeat</button></div>
+      </div>
+      <p id="grainHelp" class="hint" style="margin:.7rem 0 0">Left of the handle: natural grain. Right: the same embossing plate, tiled over and over.</p>
+    </div>
+    <figcaption><b>The tell is repetition.</b> On a sofa, check two panels a metre apart. If the same mark appears in the same place on both, you are looking at a plate, not a hide.</figcaption>
+  </figure>
+
+  <div class="ornament"><span></span></div>
+
+  <section class="col sechead">
+    <p class="label">The tannery</p>
+    <h2>What the tanning did</h2>
+  </section>
+
+  <div class="col">
+    <p>Raw hide rots. Tanning permanently rearranges the protein so it will not, and the method chosen changes the handle, the colour behaviour and the price more than most buyers realise. Two methods account for almost everything on a showroom floor.</p>
+  </div>
+
+  <div class="pair">
+    <article class="panel" style="--pc:#d9a93c">
+      <p class="sub">Vegetable tanned</p>
+      <h3>Bark tannins, 30 to 60 days</h3>
+      <p>Hides move slowly through pits of increasing tannin strength. Comes out firm, dense and warm brown, with a smell people recognise as leather. It darkens and polishes with handling &mdash; this is the only leather that genuinely patinas.</p>
+      <p>Stiffer when new, so it needs breaking in. Marks easily when wet. Costs more because the pits tie up stock for two months.</p>
+      <p class="spec"><span>Use it for</span><b>Seat pads, arms, anything hands touch daily</b></p>
+    </article>
+    <article class="panel" style="--pc:#8a7a63">
+      <p class="sub">Chrome tanned</p>
+      <h3>Chromium salts, about a day</h3>
+      <p>Four fifths or more of the world's leather. Fast, soft from the drum, takes any colour, holds that colour in sunlight, and shrugs off water. Pale blue-grey before dyeing, which is why a cut edge often shows grey rather than brown.</p>
+      <p>Does not patina &mdash; it looks much the same in year eight as in year one, which is either the point or the problem. Requires proper effluent treatment at the tannery.</p>
+      <p class="spec"><span>Use it for</span><b>Large sofas, bright colours, anything in strong light</b></p>
+    </article>
+  </div>
+
+  <div class="note col">
+    <p class="label">Worth knowing</p>
+    <p>Vegetable tanning is the older craft and Northern Nigeria has it. Skins from the Red Sokoto goat, tanned in Kano and Sokoto, were carried north across the Sahara for centuries and sold on in Europe as <strong>&ldquo;Morocco leather&rdquo;</strong> &mdash; named for the port it shipped from, not the animal it came from. The pits are still working.</p>
+  </div>
+
+  <div class="ornament"><span></span></div>
+
+  <section class="col sechead">
+    <p class="label">The finish</p>
+    <h2>What is on top</h2>
+  </section>
+
+  <div class="col">
+    <p>After tanning comes the finish: what gets sprayed, rolled or pressed onto the surface. This is separate from the grade, and it is the thing you are actually touching. It decides how the leather feels, how it ages, and how it behaves when a child spills something on it.</p>
+  </div>
+
+  <ol class="steps">
+    <li>
+      <h3>Aniline <span class="tag">Roughly 1 hide in 20</span></h3>
+      <p>Dyed all the way through with transparent dye and nothing else on top. Every pore is open, so it breathes, warms to the touch in seconds and ages beautifully. Only the cleanest hides qualify, because every mark shows. Marks, absorbs, and fades in direct sun.</p>
+    </li>
+    <li>
+      <h3>Semi-aniline</h3>
+      <p>Aniline dye plus a thin pigment and a light topcoat. Keeps most of the natural surface and most of the breathability, adds real resistance to spills and light. For a family house this is usually the right compromise.</p>
+    </li>
+    <li>
+      <h3>Pigmented <span class="tag">Most of the market</span></h3>
+      <p>An opaque polymer coat on top, often embossed. Uniform colour, resists scratching, wipes down, survives children and dogs. It also sits on the surface like a skin, so it does not breathe, does not develop a patina, and once that coat wears through at the seat front it cannot be fed back to life.</p>
+    </li>
+  </ol>
+
+  <div class="ornament"><span></span></div>
+
+  <section class="col sechead">
+    <p class="label">In the showroom</p>
+    <h2>Four checks, two minutes</h2>
+  </section>
+
+  <div class="col">
+    <p>Labels are unreliable. &ldquo;Genuine leather&rdquo; is a grade, not a compliment, and &ldquo;leather match&rdquo; means the parts you lean on are hide and the sides and back are vinyl. These four checks cost nothing and cannot be argued with. Ask first, then do them on the floor sample, not on the one being delivered.</p>
+  </div>
+
+  <figure class="fig" id="fig-scratch">
+    <div class="fig-frame">
+      <div class="fig-head">
+        <p class="label">Check 01 &nbsp;·&nbsp; The fingernail</p>
+        <p class="hint">Drag across the sample</p>
+      </div>
+      <canvas id="scratch" height="200" aria-label="Interactive leather sample that can be scratched, showing how an aniline finish burnishes and a pigmented finish does not"></canvas>
+      <div class="slider-row" style="justify-content:space-between">
+        <div class="seg" role="group" aria-label="Finish">
+          <button type="button" data-fin="aniline" aria-pressed="true">Aniline</button>
+          <button type="button" data-fin="pigmented" aria-pressed="false">Pigmented</button>
+        </div>
+        <div class="seg"><button type="button" id="clearScratch">Clear</button></div>
+      </div>
+      <p class="hint" id="scratchRead" style="margin:.7rem 0 0"></p>
+    </div>
+    <figcaption><b>What you are looking for.</b> Draw a fingernail firmly across an out-of-sight patch. An unprotected surface lightens where the fibres compress and the mark warms away under a thumb within a minute. A heavy pigment coat does not move at all &mdash; which tells you it is sealed, and that the day it wears through is the day it is finished.</figcaption>
+  </figure>
+
+  <div class="checks">
+    <article class="check">
+      <p class="label">Check 02</p>
+      <h3>One drop of water</h3>
+      <p>Put a single drop on a hidden area. Aniline and semi-aniline darken and take it in within about thirty seconds, then dry back. A pigmented coat holds it as a bead for minutes.</p>
+      <span class="verdict"><b>Beads up:</b> sealed. Easy to clean, will not patina, cannot be restored once worn through.</span>
+    </article>
+    <article class="check">
+      <p class="label">Check 03</p>
+      <h3>The cut edge</h3>
+      <p>Find a raw edge &mdash; under a cushion, inside a skirt. Full-grain shows one dense fibrous mass right to the surface. Bonded shows a sandwich: a thin coloured film, a crumbly brown layer, and a woven fabric back.</p>
+      <span class="verdict"><b>A visible fabric backing:</b> bonded. Nothing about it will improve.</span>
+    </article>
+    <article class="check">
+      <p class="label">Check 04</p>
+      <h3>Press and smell</h3>
+      <p>Press hard with a thumb. Hide creases into fine irregular lines around the thumb and recovers slowly. Coated splits and bonded crease in sharp straight folds that stay. Then smell it: real leather is sweet and faintly smoky, polyurethane is chemical.</p>
+      <span class="verdict"><b>A sharp fold that stays:</b> the surface is film, not fibre.</span>
+    </article>
+    <article class="check">
+      <p class="label">Ask</p>
+      <h3>Two numbers in writing</h3>
+      <p>Request the grade in full words and the abrasion result. Reputable suppliers have both. A refusal to put either on the quotation tells you what the label will not.</p>
+      <span class="verdict"><b>Family sofa:</b> 25,000 Martindale cycles or 15,000 Wyzenbeek double rubs, minimum.</span>
+    </article>
+  </div>
+
+  <div class="ornament"><span></span></div>
+
+  <section class="col sechead">
+    <p class="label">The long run</p>
+    <h2>Ten years in</h2>
+  </section>
+
+  <div class="col">
+    <p>This is the part a showroom cannot show you, and it is the only part that matters once the invoice is paid. Full-grain and bonded leather look closer on day one than they ever will again. Pull the years across.</p>
+  </div>
+
+  <figure class="fig" id="fig-wear">
+    <div class="fig-frame">
+      <div class="fig-head">
+        <p class="label">Figure 3 &nbsp;·&nbsp; The same seat, two materials</p>
+        <p class="hint" id="yearLabel">Year 0</p>
+      </div>
+      <canvas id="wear" height="250" aria-label="Two leather samples ageing from year zero to year ten, full-grain darkening and bonded leather cracking and peeling"></canvas>
+      <div class="slider-row">
+        <label for="years">Years</label>
+        <input id="years" type="range" min="0" max="10" value="0" step="0.25" aria-describedby="wearRead">
+      </div>
+      <p class="hint" id="wearRead" style="margin:.7rem 0 0"></p>
+    </div>
+    <figcaption><b>Daily domestic use, indoors, out of direct sun.</b> Full-grain darkens and gains a shine where bodies touch it. Bonded leather fails in the same order every time: hairline cracks at the flex points around year three, then the polyurethane lifts and takes the leather dust with it.</figcaption>
+  </figure>
+
+  <div class="ornament"><span></span></div>
+
+  <section class="col sechead">
+    <p class="label">Specifying</p>
+    <h2>What to put where</h2>
+  </section>
+
+  <div class="tablewrap">
+    <table>
+      <caption>Price is shown as a multiple of bonded leather per square metre, a typical spread rather than a quotation. One cattle hide covers roughly 4.5&nbsp;m²; a three-seater needs 15&ndash;18&nbsp;m², so three to four hides.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Grade</th>
+          <th scope="col" class="n">Price</th>
+          <th scope="col" class="n">Life</th>
+          <th scope="col">Put it here</th>
+          <th scope="col">Keep it away from</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Full-grain, aniline</th>
+          <td class="n num">5–8×</td>
+          <td class="n num">20–40 yr</td>
+          <td>Seat and back cushions, arms, headboards. Anything that will be re-covered rather than replaced.</td>
+          <td>South-facing windows, radiators, households with new puppies.</td>
+        </tr>
+        <tr>
+          <th scope="row">Full-grain, semi-aniline</th>
+          <td class="n num">4–6×</td>
+          <td class="n num">15–30 yr</td>
+          <td>The default for a family sofa or a dining chair that has to survive children.</td>
+          <td>Nothing much. This is the safe specification.</td>
+        </tr>
+        <tr>
+          <th scope="row">Top-grain, pigmented</th>
+          <td class="n num">3–4×</td>
+          <td class="n num">10–20 yr</td>
+          <td>Offices, waiting areas, rental furnishing, any job where every piece must match exactly.</td>
+          <td>High-wear seat fronts, if you want it to still look right in year twelve.</td>
+        </tr>
+        <tr>
+          <th scope="row">Split, &ldquo;genuine leather&rdquo;</th>
+          <td class="n num">1.5–2×</td>
+          <td class="n num">5–8 yr</td>
+          <td>Outside backs, side panels, piping, plinths. Places nobody sits.</td>
+          <td>Seat platforms and arm tops. It will crack where it flexes.</td>
+        </tr>
+        <tr>
+          <th scope="row">Bonded</th>
+          <td class="n num">1×</td>
+          <td class="n num">2–5 yr</td>
+          <td>Display pieces, short-let staging, photography props.</td>
+          <td>Anything a client expects to own. It cannot be repaired.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="col">
+    <p>The honest trade-off runs along one line. <strong>Pay for the grain layer where the body touches the furniture, and save on the panels nobody reaches.</strong> A sofa with full-grain cushions and split outside-backs is good practice, not a cheat, provided the quotation says so. A sofa with bonded leather anywhere a person sits is a two-year piece of furniture at a ten-year price.</p>
+  </div>
+
+  <div class="ornament"><span></span></div>
+
+  <section class="col sechead">
+    <p class="label">Care</p>
+    <h2>Keeping it</h2>
+  </section>
+
+  <ul class="care col">
+    <li><span><b>Dust it weekly</b> with a dry cloth. Grit is an abrasive, and it works into the grain and cuts fibres every time someone sits down.</span></li>
+    <li><span><b>Keep it 60 cm from any heat source</b> and out of direct sun. Sunlight fades aniline fastest and dries the fibre; a radiator behind a sofa will crack good leather in two seasons.</span></li>
+    <li><span><b>Blot spills, never rub.</b> Rubbing drives liquid into the grain and spreads the ring. Work from the outside of the mark inwards.</span></li>
+    <li><span><b>Condition twice a year</b> on unprotected leather, with a pH-neutral cream. Skip conditioner on heavily pigmented leather &mdash; it sits on the coat and attracts dust.</span></li>
+    <li><span><b>Never use saddle soap, baby wipes or household cleaner.</b> Alkaline and alcohol-based products strip the tanning oils, and the damage shows six months later as a dull patch that will not come back.</span></li>
+    <li><span><b>Rotate and plump the cushions monthly</b> so one seat does not take every hour of use. This single habit is worth years.</span></li>
+  </ul>
+
+  <footer class="col">
+    <p>Figures here are typical ranges for cattle hide upholstery under normal domestic use, not a specification for any one job. Thickness is quoted in millimetres; the ounce measure sometimes used in the trade runs 1&nbsp;oz to 0.4&nbsp;mm, so a 1.2&nbsp;mm upholstery hide is a 3&nbsp;oz hide. Abrasion figures are quoted as <b>Martindale cycles</b> and <b>Wyzenbeek double rubs</b>; the two tests are not interchangeable, so compare like with like.</p>
+    <p class="sig">Ab-Original PVC<span>Beds · Doors · Wardrobes · Kitchens · Refurbishment</span></p>
+  </footer>
+
+</main>
+<script>
+(function(){
+"use strict";
+var RM=window.matchMedia("(prefers-reduced-motion: reduce)");
+function reduced(){return RM.matches;}
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function lerp(a,b,t){return a+(b-a)*t;}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
+function hx(h){h=h.replace("#","");return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+function mix(a,b,t){var A=hx(a),B=hx(b);return "rgb("+Math.round(lerp(A[0],B[0],t))+","+Math.round(lerp(A[1],B[1],t))+","+Math.round(lerp(A[2],B[2],t))+")";}
+function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function fit(cv){
+  var d=Math.min(window.devicePixelRatio||1,2),r=cv.getBoundingClientRect();
+  var w=Math.max(200,Math.round(r.width)),h=Math.max(120,Math.round(r.height));
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);}
+  var ctx=cv.getContext("2d");ctx.setTransform(d,0,0,d,0,0);
+  return {ctx:ctx,w:w,h:h,d:d};
+}
+function chip(c,x,y,text,bg,fg,align){
+  c.font='700 10px "DM Sans",system-ui,sans-serif';
+  var tw=c.measureText(text).width,pw=tw+16,ph=19;
+  var x0=align==="right"?x-pw:x;
+  rr(c,x0,y,pw,ph,2);c.fillStyle=bg;c.fill();
+  c.fillStyle=fg;c.textBaseline="middle";c.textAlign="left";
+  c.fillText(text,x0+8,y+ph/2+.5);
+  return pw;
+}
+function caps(c,x,y,text,col,size,align){
+  c.font='700 '+(size||9)+'px "DM Sans",system-ui,sans-serif';
+  c.fillStyle=col;c.textBaseline="middle";c.textAlign=align||"left";
+  var sp=text.split("").join(" ");
+  c.fillText(sp,x,y);
+  return c.measureText(sp).width;
+}
+
+/* ---------- shared leather texture ---------- */
+function paintHide(c,w,h,o){
+  var r=mulberry32(o.seed||11),i,j;
+  var g=c.createLinearGradient(0,0,w*0.4,h);
+  g.addColorStop(0,o.c0);g.addColorStop(.55,o.c1);g.addColorStop(1,o.c2||o.c0);
+  c.fillStyle=g;c.fillRect(0,0,w,h);
+  var m=o.mottle==null?22:o.mottle;
+  for(i=0;i<m;i++){
+    var mx=r()*w,my=r()*h,rad=(.12+r()*.32)*Math.max(w,h);
+    var rg=c.createRadialGradient(mx,my,0,mx,my,rad);
+    rg.addColorStop(0,r()<.5?"rgba(38,20,8,.11)":"rgba(255,226,186,.075)");
+    rg.addColorStop(1,"rgba(0,0,0,0)");
+    c.fillStyle=rg;c.fillRect(0,0,w,h);
+  }
+  var n=o.pores==null?Math.round(w*h/100):o.pores,pa=o.poreAlpha==null?.30:o.poreAlpha;
+  for(i=0;i<n;i++){
+    var cx=r()*w,cy=r()*h,k=1+Math.floor(r()*3);
+    for(j=0;j<k;j++){
+      var px=cx+(r()-.5)*7,py=cy+(r()-.5)*7,pr=.45+r()*1.1;
+      c.beginPath();c.arc(px,py,pr,0,6.2832);
+      c.fillStyle="rgba(44,24,10,"+(pa*(.45+r()*.8)).toFixed(3)+")";c.fill();
+      if(r()<.32){c.beginPath();c.arc(px-.4,py-.55,pr*.78,0,6.2832);c.fillStyle="rgba(255,232,196,.075)";c.fill();}
+    }
+  }
+  var nw=o.wrinkles==null?4:o.wrinkles;
+  for(i=0;i<nw;i++){
+    var y0=14+r()*(h-28),amp=4+r()*13,fq=.005+r()*.009,ph=r()*6.283,wd=1.1+r()*2.3,x;
+    c.beginPath();
+    for(x=0;x<=w;x+=4){var yy=y0+Math.sin(x*fq+ph)*amp;if(x===0)c.moveTo(x,yy);else c.lineTo(x,yy);}
+    c.strokeStyle="rgba(36,19,7,.14)";c.lineWidth=wd;c.stroke();
+    c.beginPath();
+    for(x=0;x<=w;x+=4){var y2=y0+Math.sin(x*fq+ph)*amp-wd;if(x===0)c.moveTo(x,y2);else c.lineTo(x,y2);}
+    c.strokeStyle="rgba(255,228,190,.06)";c.lineWidth=wd*.65;c.stroke();
+  }
+  var ns=o.scars==null?3:o.scars;
+  for(i=0;i<ns;i++){
+    var sx=r()*w,sy=r()*h,sl=16+r()*52,sa=(r()-.5)*2.4;
+    c.beginPath();c.moveTo(sx,sy);c.lineTo(sx+Math.cos(sa)*sl,sy+Math.sin(sa)*sl);
+    c.strokeStyle="rgba(255,228,190,.11)";c.lineWidth=1.3;c.stroke();
+  }
+  var nb=o.bites==null?5:o.bites;
+  for(i=0;i<nb;i++){
+    var bx=r()*w,by=r()*h,br=1.6+r()*2.4;
+    c.beginPath();c.arc(bx,by,br,0,6.2832);
+    c.strokeStyle="rgba(40,21,8,.26)";c.lineWidth=1;c.stroke();
+  }
+}
+
+/* embossing plate: one tile, repeated exactly */
+var TILE=38;
+function buildTile(d){
+  var c=document.createElement("canvas");
+  c.width=Math.round(TILE*d);c.height=Math.round(TILE*d);
+  var x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);
+  var r=mulberry32(4242),pts=[],i,k;
+  for(i=0;i<11;i++)pts.push([r()*TILE,r()*TILE,.55+r()*1.25]);
+  var offs=[-TILE,0,TILE];
+  for(i=0;i<pts.length;i++){
+    for(var a=0;a<3;a++)for(var b=0;b<3;b++){
+      var px=pts[i][0]+offs[a],py=pts[i][1]+offs[b],pr=pts[i][2];
+      x.beginPath();x.arc(px,py,pr,0,6.2832);x.fillStyle="rgba(42,22,9,.44)";x.fill();
+      x.beginPath();x.arc(px-.5,py-.6,pr*.72,0,6.2832);x.fillStyle="rgba(255,234,198,.14)";x.fill();
+    }
+  }
+  for(k=0;k<2;k++){
+    var y0=9+k*18;
+    for(a=0;a<3;a++){
+      x.beginPath();
+      for(var xx=-2;xx<=TILE+2;xx+=3)x.lineTo(xx,y0+offs[a]+Math.sin(xx*.26+k*2)*2.1);
+      x.strokeStyle="rgba(38,20,8,.17)";x.lineWidth=1.4;x.stroke();
+    }
+  }
+  return c;
+}
+
+var redraws=[];
+
+/* ================= FIGURE 1: cross-section ================= */
+(function(){
+  var cv=document.getElementById("xsec");if(!cv)return;
+  var MM=4.0,FIB=null,PART=null;
+  var MODE={
+    full:{top:0,bot:1.4,bT:0,sand:0,chip:"1.4 mm kept",
+      from:"The outer surface down to <b>1.4 mm</b>. Nothing above it is removed.",
+      surface:"The animal's own. Irregular pores, growth wrinkles, healed scars.",
+      cost:"<b>5–8×</b> bonded, and every fibre of the hide's strength."},
+    top:{top:0.22,bot:1.42,bT:0,sand:1,chip:"1.2 mm kept",
+      from:"The same layer, after <b>0.1–0.3 mm</b> is sanded off the top.",
+      surface:"Sanded flat, pigmented, then stamped with a steel grain plate.",
+      cost:"<b>3–4×</b> bonded. You paid to remove the strongest fibres in the hide."},
+    split:{top:1.5,bot:2.7,bT:0,sand:0,chip:"1.2 mm, no grain",
+      from:"The <b>corium</b>, below 1.5 mm. There is no grain layer in this piece.",
+      surface:"Coated and embossed, because there is no natural surface to show.",
+      cost:"<b>1.5–2×</b> bonded. Cracks along any line that flexes."},
+    bonded:{top:0,bot:1.1,bT:1,sand:0,chip:"a tenth leather",
+      from:"Offcuts and shavings from the whole process, ground to dust.",
+      surface:"Polyurethane film over a woven backing. A tenth to a fifth leather by weight.",
+      cost:"<b>1×</b> — and it delaminates in two to five years."}
+  };
+  var mode="full",st={top:0,bot:4.0,bT:0,sand:0},tg={top:0,bot:1.4,bT:0,sand:0},raf=0,FIBW=0;
+  var read=document.getElementById("cutRead");
+
+  function build(sw){
+    var r=mulberry32(99),N=clamp(Math.round(sw*3.1),900,3600),i,out=[];
+    for(i=0;i<N;i++){
+      var grain=i<N*.58,d;
+      if(grain)d=Math.pow(r(),2.3)*.24;else d=.21+Math.pow(r(),.85)*.79;
+      out.push({u:r(),d:d,a:(r()-.5)*(grain?.5:2.2),L:grain?(2+r()*4):(5+r()*13),
+        w:grain?(.5+r()*.45):(.85+r()*1.15),al:grain?(.17+r()*.26):(.13+r()*.2),
+        k:grain?0:(r()<.45?1:2)});
+    }
+    FIB=out;
+    if(!PART){
+      var r2=mulberry32(707),P=[];
+      for(i=0;i<620;i++)P.push({u:r2(),d:r2(),tu:r2(),td:.035+r2()*.09,s:.5+r2()*1.4,g:r2()});
+      PART=P;
+    }
+  }
+
+  function draw(){
+    var f=fit(cv),c=f.ctx,w=f.w,h=f.h;
+    c.clearRect(0,0,w,h);
+    var padL=w<420?40:52,padR=14,padT=24,padB=32;
+    var x0=padL,x1=w-padR,sw=x1-x0,y0=padT,y1=h-padB,sh=y1-y0;
+    var Y=function(mm){return y0+(mm/MM)*sh;};
+    if(!FIB||Math.abs(FIBW-sw)>40){build(sw);FIBW=sw;}
+    var fib=1-st.bT;
+
+    c.save();rr(c,x0,y0,sw,sh,2);c.clip();
+    var g=c.createLinearGradient(0,y0,0,y1);
+    g.addColorStop(0,"#5e3a1e");g.addColorStop(.17,"#8a5c34");
+    g.addColorStop(.205,"#a97c52");g.addColorStop(.25,"#c6ab85");
+    g.addColorStop(1,"#e3d4ba");
+    c.fillStyle=g;c.fillRect(x0,y0,sw,sh);
+
+    if(fib>.01){
+      c.globalAlpha=fib;
+      for(var i=0;i<FIB.length;i++){
+        var p=FIB[i],fx=x0+p.u*sw,fy=y0+p.d*sh;
+        var dx=Math.cos(p.a-1.5708)*p.L*.5,dy=Math.sin(p.a-1.5708)*p.L*.5;
+        c.beginPath();c.moveTo(fx-dy,fy+dx);c.lineTo(fx+dy,fy-dx);
+        c.strokeStyle=(p.k===0?"rgba(38,21,8,":(p.k===1?"rgba(119,80,43,":"rgba(255,252,243,"))+p.al.toFixed(3)+")";
+        c.lineWidth=p.w;c.stroke();
+      }
+      var r3=mulberry32(31);
+      c.fillStyle="rgba(26,14,5,.5)";
+      for(var k=0;k<Math.round(sw/3.4);k++){
+        var px=x0+r3()*sw,py=y0+1.5+r3()*4.5;
+        c.beginPath();c.arc(px,py,.55+r3()*.95,0,6.2832);c.fill();
+      }
+      c.fillStyle="rgba(58,34,15,.55)";c.fillRect(x0,y0,sw,2.2);
+      c.globalAlpha=1;
+    }
+
+    if(st.bT>.01){
+      c.globalAlpha=st.bT;
+      var bTop=Y(0),bFib=Y(.5),bBack=Y(1.1);
+      var bg2=c.createLinearGradient(0,bFib,0,bBack);
+      bg2.addColorStop(0,"#8e867a");bg2.addColorStop(1,"#6f6860");
+      c.fillStyle=bg2;c.fillRect(x0,bFib,sw,bBack-bFib);
+      c.strokeStyle="rgba(255,255,255,.10)";c.lineWidth=1;
+      for(var wv=0;wv<sw;wv+=5){c.beginPath();c.moveTo(x0+wv,bFib);c.lineTo(x0+wv,bBack);c.stroke();}
+      for(var wh2=bFib+3;wh2<bBack;wh2+=5){c.beginPath();c.moveTo(x0,wh2);c.lineTo(x1,wh2);c.stroke();}
+      c.fillStyle="rgba(30,18,8,.3)";c.fillRect(x0,bFib-1.5,sw,1.5);
+      var ep=Math.pow(clamp((st.bT-.15)/.85,0,1),.6);
+      for(var q=0;q<PART.length;q++){
+        var pa2=PART[q];
+        var sx=x0+pa2.u*sw,sy=y0+pa2.d*sh;
+        var ex=x0+pa2.tu*sw,ey=y0+(pa2.td)*sh;
+        var cxp=lerp(sx,ex,ep),cyp=lerp(sy,ey,ep);
+        c.beginPath();c.arc(cxp,cyp,pa2.s,0,6.2832);
+        c.fillStyle=pa2.g<.5?"rgba(104,66,34,.85)":"rgba(150,106,64,.8)";c.fill();
+      }
+      var pug=c.createLinearGradient(0,bTop,0,Y(.14));
+      pug.addColorStop(0,"rgba(214,180,138,.92)");pug.addColorStop(1,"rgba(150,106,62,.35)");
+      c.fillStyle=pug;c.fillRect(x0,bTop,sw,Y(.14)-bTop);
+      c.fillStyle="rgba(255,246,226,.5)";c.fillRect(x0,bTop,sw,1);
+      c.globalAlpha=1;
+    }
+
+    var kt=Y(st.top),kb=Y(st.bot);
+    c.fillStyle="rgba(12,7,3,"+(.44+.46*st.bT).toFixed(3)+")";
+    if(kt>y0)c.fillRect(x0,y0,sw,kt-y0);
+    if(kb<y1)c.fillRect(x0,kb,sw,y1-kb);
+
+    if(st.sand>.02&&st.bT<.5){
+      var sTop=Y(0),sBot=Y(st.top);
+      c.save();c.beginPath();c.rect(x0,sTop,sw,sBot-sTop);c.clip();
+      c.globalAlpha=st.sand*(1-st.bT);
+      c.fillStyle="rgba(155,65,48,.30)";c.fillRect(x0,sTop,sw,sBot-sTop);
+      c.strokeStyle="rgba(255,190,170,.45)";c.lineWidth=1;
+      for(var hx2=-40;hx2<sw+40;hx2+=7){
+        c.beginPath();c.moveTo(x0+hx2,sBot);c.lineTo(x0+hx2+12,sTop);c.stroke();
+      }
+      c.restore();
+      c.globalAlpha=st.sand*(1-st.bT);
+      c.strokeStyle="rgba(255,170,150,.85)";c.lineWidth=1;c.setLineDash([3,3]);
+      c.beginPath();c.moveTo(x0,sBot);c.lineTo(x1,sBot);c.stroke();c.setLineDash([]);
+      c.globalAlpha=1;
+    }
+    c.restore();
+
+    c.fillStyle="rgba(200,152,47,.10)";c.fillRect(x0,kt,sw,kb-kt);
+    c.strokeStyle="#c8982f";c.lineWidth=1.6;
+    c.beginPath();c.moveTo(x0,kt+.8);c.lineTo(x1,kt+.8);c.stroke();
+    c.beginPath();c.moveTo(x0,kb-.8);c.lineTo(x1,kb-.8);c.stroke();
+    rr(c,x0,kt,sw,kb-kt,2);c.strokeStyle="rgba(200,152,47,.55)";c.lineWidth=1;c.stroke();
+
+    if(mode==="top"&&st.sand>.5&&st.bT<.5){
+      c.save();c.beginPath();c.rect(x0,kt,sw,Math.min(7,kb-kt));c.clip();
+      c.globalAlpha=st.sand;
+      for(var e=0;e<sw/9;e++){
+        var ex2=x0+e*9+1.2;
+        c.beginPath();c.arc(ex2,kt+2.6,1.05,0,6.2832);c.fillStyle="rgba(28,15,6,.5)";c.fill();
+        c.beginPath();c.arc(ex2+4.5,kt+5,.85,0,6.2832);c.fillStyle="rgba(28,15,6,.42)";c.fill();
+      }
+      c.globalAlpha=1;c.restore();
+    }
+
+    if(kb-kt>17){
+      chip(c,x1-10,kt+(kb-kt)/2-9.5,MODE[mode].chip,"#c8982f","#1b1105","right");
+    }
+
+    c.strokeStyle="rgba(241,231,214,.22)";c.lineWidth=1;
+    c.font='400 10px "DM Sans",system-ui,sans-serif';c.textAlign="right";c.textBaseline="middle";
+    for(var mm=0;mm<=MM;mm+=1){
+      var ty=Y(mm);
+      c.beginPath();c.moveTo(x0-6,ty);c.lineTo(x0,ty);c.stroke();
+      c.fillStyle="rgba(160,143,120,.95)";
+      c.fillText(mm===0?"0":mm.toFixed(0),x0-10,ty);
+    }
+    c.save();c.translate(12,y0+sh/2);c.rotate(-1.5708);
+    caps(c,0,0,"MM",'rgba(160,143,120,.8)',9,"center");c.restore();
+
+    c.textAlign="left";
+    if(st.bT<.5){
+      c.globalAlpha=1-st.bT*2>0?1-st.bT*2:0;
+      caps(c,x0+10,Y(.4),w<420?"GRAIN":"GRAIN LAYER","rgba(255,244,224,.82)",9);
+      caps(c,x0+10,Y(2.1),"CORIUM","rgba(246,232,208,.72)",9);
+      c.globalAlpha=1;
+    }else{
+      c.globalAlpha=(st.bT-.5)*2;
+      caps(c,x0+10,Y(.3),w<420?"DUST + PU":"LEATHER DUST UNDER PU FILM","rgba(255,244,224,.85)",9);
+      caps(c,x0+10,Y(.8),w<420?"FABRIC":"FABRIC BACKING","rgba(24,18,12,.8)",9);
+      c.globalAlpha=1;
+    }
+
+    c.textAlign="center";
+    caps(c,x0+sw/2,h-13,mode==="bonded"?"WHAT YOU ACTUALLY GET":"GOLD BAND = WHAT YOU BUY","rgba(200,152,47,.75)",9,"center");
+  }
+
+  function tick(){
+    var moving=false,k;
+    for(k in tg){
+      var d=tg[k]-st[k];
+      if(Math.abs(d)>.0012){st[k]+=d*.17;moving=true;}else st[k]=tg[k];
+    }
+    draw();
+    raf=moving?requestAnimationFrame(tick):0;
+  }
+  function go(){
+    if(reduced()){for(var k in tg)st[k]=tg[k];draw();return;}
+    if(!raf)raf=requestAnimationFrame(tick);
+  }
+  function setMode(m){
+    mode=m;var M=MODE[m];
+    tg={top:M.top,bot:M.bot,bT:M.bT,sand:M.sand};
+    Array.prototype.forEach.call(document.querySelectorAll("#fig-cut .seg button"),function(b){
+      b.setAttribute("aria-pressed",String(b.dataset.mode===m));
+    });
+    read.querySelector('[data-k="from"]').innerHTML=M.from;
+    read.querySelector('[data-k="surface"]').innerHTML=M.surface;
+    read.querySelector('[data-k="cost"]').innerHTML=M.cost;
+    go();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#fig-cut .seg button"),function(b){
+    b.addEventListener("click",function(){setMode(b.dataset.mode);});
+  });
+  setMode("full");
+  redraws.push(function(){draw();});
+  window.__xsec={get:function(){return mode;},set:setMode};
+})();
+
+/* ================= FIGURE 2: natural vs embossed ================= */
+(function(){
+  var cv=document.getElementById("grain");if(!cv)return;
+  var natCv=null,embCv=null,tile=null,key="",wipe=46,showGrid=false;
+  var slider=document.getElementById("grainWipe"),gridBtn=document.getElementById("gridBtn");
+
+  function build(w,h,d){
+    var k=w+"|"+h+"|"+d;if(k===key)return;key=k;
+    natCv=document.createElement("canvas");
+    natCv.width=Math.round(w*d);natCv.height=Math.round(h*d);
+    var nc=natCv.getContext("2d");nc.setTransform(d,0,0,d,0,0);
+    paintHide(nc,w,h,{seed:17,c0:"#774725",c1:"#9d6639",c2:"#6b4120",poreAlpha:.34,wrinkles:5,scars:4,bites:8});
+    embCv=document.createElement("canvas");
+    embCv.width=Math.round(w*d);embCv.height=Math.round(h*d);
+    var ec=embCv.getContext("2d");ec.setTransform(d,0,0,d,0,0);
+    var g=ec.createLinearGradient(0,0,w*.4,h);
+    g.addColorStop(0,"#7f522b");g.addColorStop(.5,"#956138");g.addColorStop(1,"#7a4d27");
+    ec.fillStyle=g;ec.fillRect(0,0,w,h);
+    if(!tile||tile.__d!==d){tile=buildTile(d);tile.__d=d;}
+    var pat=ec.createPattern(tile,"repeat");
+    ec.save();ec.setTransform(1,0,0,1,0,0);ec.fillStyle=pat;
+    ec.fillRect(0,0,embCv.width,embCv.height);ec.restore();
+    var sg=ec.createLinearGradient(0,0,0,h);
+    sg.addColorStop(0,"rgba(255,241,217,.11)");sg.addColorStop(.5,"rgba(255,241,217,.02)");
+    sg.addColorStop(1,"rgba(0,0,0,.09)");
+    ec.fillStyle=sg;ec.fillRect(0,0,w,h);
+  }
+
+  function draw(){
+    var f=fit(cv),c=f.ctx,w=f.w,h=f.h,d=f.d;
+    build(w,h,d);
+    var dx=w*wipe/100;
+    c.save();c.setTransform(1,0,0,1,0,0);
+    c.clearRect(0,0,cv.width,cv.height);
+    c.drawImage(natCv,0,0);
+    c.save();c.beginPath();c.rect(dx*d,0,cv.width,cv.height);c.clip();
+    c.drawImage(embCv,0,0);c.restore();c.restore();
+
+    if(showGrid){
+      c.save();c.beginPath();c.rect(dx,0,w-dx,h);c.clip();
+      c.strokeStyle="rgba(200,152,47,.30)";c.lineWidth=1;
+      var gx,gy;
+      for(gx=Math.ceil(dx/TILE)*TILE;gx<w;gx+=TILE){c.beginPath();c.moveTo(gx+.5,0);c.lineTo(gx+.5,h);c.stroke();}
+      for(gy=0;gy<h;gy+=TILE){c.beginPath();c.moveTo(dx,gy+.5);c.lineTo(w,gy+.5);c.stroke();}
+      var tx=Math.ceil((dx+6)/TILE)*TILE,ty=Math.floor((h/2)/TILE)*TILE;
+      if(tx+TILE<=w){
+        c.strokeStyle="#c8982f";c.lineWidth=2;c.strokeRect(tx+1,ty+1,TILE-2,TILE-2);
+        if(ty>22)chip(c,tx,ty-22,"ONE TILE","#c8982f","#1b1105");
+      }
+      c.restore();
+    }
+
+    c.fillStyle="rgba(10,7,4,.55)";c.fillRect(dx-6,0,12,h);
+    c.fillStyle="#c8982f";c.fillRect(dx-1,0,2,h);
+    var cy=h/2;
+    c.beginPath();c.arc(dx,cy,15,0,6.2832);c.fillStyle="#c8982f";c.fill();
+    c.strokeStyle="#1b1105";c.lineWidth=1.8;c.lineCap="round";
+    c.beginPath();c.moveTo(dx-3.5,cy-4);c.lineTo(dx-7,cy);c.lineTo(dx-3.5,cy+4);c.stroke();
+    c.beginPath();c.moveTo(dx+3.5,cy-4);c.lineTo(dx+7,cy);c.lineTo(dx+3.5,cy+4);c.stroke();
+
+    chip(c,12,12,w<640?"NATURAL GRAIN":"NATURAL GRAIN \u00b7 NEVER REPEATS","rgba(14,10,6,.78)","#f1e7d6");
+    chip(c,w-12,12,w<640?"EMBOSSED":"EMBOSSED PLATE \u00b7 REPEATS FOREVER","rgba(14,10,6,.78)","#c8982f","right");
+  }
+
+  function setWipe(v){wipe=clamp(v,4,96);if(slider)slider.value=String(wipe);draw();}
+  if(slider)slider.addEventListener("input",function(){setWipe(parseFloat(slider.value));});
+  if(gridBtn)gridBtn.addEventListener("click",function(){
+    showGrid=!showGrid;gridBtn.setAttribute("aria-pressed",String(showGrid));
+    gridBtn.textContent=showGrid?"Hide the repeat":"Show the repeat";draw();
+  });
+  var dragging=false;
+  function pos(e){var r=cv.getBoundingClientRect();return (e.clientX-r.left)/r.width*100;}
+  cv.addEventListener("pointerdown",function(e){
+    dragging=true;try{cv.setPointerCapture(e.pointerId);}catch(err){}
+    setWipe(pos(e));e.preventDefault();
+  });
+  cv.addEventListener("pointermove",function(e){if(dragging)setWipe(pos(e));});
+  cv.addEventListener("pointerup",function(){dragging=false;});
+  cv.addEventListener("pointercancel",function(){dragging=false;});
+  draw();
+  redraws.push(draw);
+  window.__grain={get:function(){return wipe;},set:setWipe};
+})();
+
+/* ================= FIGURE 3: the fingernail ================= */
+(function(){
+  var cv=document.getElementById("scratch");if(!cv)return;
+  var fin="aniline",base={},key="",strokes=[],raf=0,drawing=false,cur=null;
+  var read=document.getElementById("scratchRead");
+  var TXT={
+    aniline:"Aniline. The mark lightens where the fibres compress, then settles in as patina — a thumb warms most of it away within a minute.",
+    pigmented:"Pigmented. The coat does not move. Nothing marks it, and nothing can be fed back into it once that coat wears through at the seat front."
+  };
+  var seeded=false;
+
+  function baseFor(f,w,h,d){
+    var k=f+"|"+w+"|"+h+"|"+d;
+    if(base[k])return base[k];
+    base={};
+    var c=document.createElement("canvas");
+    c.width=Math.round(w*d);c.height=Math.round(h*d);
+    var x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);
+    if(f==="aniline"){
+      paintHide(x,w,h,{seed:5,c0:"#7a4a26",c1:"#a46e40",c2:"#6c4120",poreAlpha:.33,wrinkles:4,scars:3,bites:6});
+    }else{
+      var g=x.createLinearGradient(0,0,w*.4,h);
+      g.addColorStop(0,"#6b4830");g.addColorStop(.5,"#81583a");g.addColorStop(1,"#67452c");
+      x.fillStyle=g;x.fillRect(0,0,w,h);
+      var t=buildTile(d),p=x.createPattern(t,"repeat");
+      x.save();x.setTransform(1,0,0,1,0,0);x.fillStyle=p;x.fillRect(0,0,c.width,c.height);x.restore();
+      var sg=x.createLinearGradient(0,0,0,h);
+      sg.addColorStop(0,"rgba(255,243,222,.17)");sg.addColorStop(.45,"rgba(255,243,222,.03)");
+      sg.addColorStop(1,"rgba(0,0,0,.11)");
+      x.fillStyle=sg;x.fillRect(0,0,w,h);
+    }
+    base[k]=c;return c;
+  }
+  function alphaOf(s,now){
+    var age=(now-s.t0)/1000;
+    if(s.fin==="aniline")return lerp(.54,.31,clamp(age/5,0,1));
+    return Math.max(0,.105*(1-age/1.3));
+  }
+  function live(now){
+    for(var i=0;i<strokes.length;i++){
+      var age=(now-strokes[i].t0)/1000;
+      if(strokes[i].fin==="aniline"?age<5.2:age<1.45)return true;
+    }
+    return false;
+  }
+  function draw(){
+    var f=fit(cv),c=f.ctx,w=f.w,h=f.h,now=performance.now(),i,j,any=false;
+    if(!seeded){
+      seeded=true;
+      strokes.unshift({fin:"aniline",t0:-999999,pts:[
+        {x:w*.07,y:h*.28},{x:w*.24,y:h*.39},{x:w*.45,y:h*.45},{x:w*.67,y:h*.55},{x:w*.9,y:h*.68}]});
+    }
+    c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);
+    c.drawImage(baseFor(fin,w,h,f.d),0,0);c.restore();
+    c.lineCap="round";c.lineJoin="round";
+    for(i=0;i<strokes.length;i++){
+      var s=strokes[i];
+      if(s.fin!==fin||s.pts.length<2)continue;
+      any=true;
+      var a=alphaOf(s,now);if(a<=.003)continue;
+      c.beginPath();c.moveTo(s.pts[0].x,s.pts[0].y);
+      for(j=1;j<s.pts.length;j++)c.lineTo(s.pts[j].x,s.pts[j].y);
+      if(s.fin==="aniline"){
+        var k=a/.54;
+        c.strokeStyle="rgba(232,212,180,"+(.085*k).toFixed(3)+")";c.lineWidth=18;c.stroke();
+        c.strokeStyle="rgba(238,219,188,"+(.12*k).toFixed(3)+")";c.lineWidth=11;c.stroke();
+        c.strokeStyle="rgba(246,230,202,"+(.17*k).toFixed(3)+")";c.lineWidth=6;c.stroke();
+        c.strokeStyle="rgba(255,243,220,"+(.27*k).toFixed(3)+")";c.lineWidth=2.3;c.stroke();
+      }else{
+        c.strokeStyle="rgba(255,251,242,"+(a*.75).toFixed(3)+")";c.lineWidth=9;c.stroke();
+        c.strokeStyle="rgba(255,251,242,"+a.toFixed(3)+")";c.lineWidth=3.4;c.stroke();
+      }
+    }
+    if(!any)caps(c,w/2,h/2,"DRAG ACROSS THE SAMPLE","rgba(255,245,226,.58)",10,"center");
+    chip(c,12,12,fin==="aniline"?"ANILINE · UNPROTECTED":"PIGMENTED · SEALED","rgba(14,10,6,.76)","#f1e7d6");
+  }
+  function loop(){draw();raf=(drawing||live(performance.now()))?requestAnimationFrame(loop):0;}
+  function kick(){if(!raf)raf=requestAnimationFrame(loop);}
+  function pt(e){var r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+  cv.addEventListener("pointerdown",function(e){
+    drawing=true;try{cv.setPointerCapture(e.pointerId);}catch(err){}
+    cur={fin:fin,t0:performance.now(),pts:[pt(e)]};
+    strokes.push(cur);if(strokes.length>26)strokes.shift();
+    e.preventDefault();kick();
+  });
+  cv.addEventListener("pointermove",function(e){
+    if(!drawing||!cur)return;
+    var p=pt(e),l=cur.pts[cur.pts.length-1];
+    if((p.x-l.x)*(p.x-l.x)+(p.y-l.y)*(p.y-l.y)>7)cur.pts.push(p);
+  });
+  function end(){
+    if(cur){cur.t0=performance.now();cur=null;}
+    drawing=false;kick();
+  }
+  cv.addEventListener("pointerup",end);
+  cv.addEventListener("pointercancel",end);
+  Array.prototype.forEach.call(document.querySelectorAll("#fig-scratch [data-fin]"),function(b){
+    b.addEventListener("click",function(){
+      fin=b.dataset.fin;
+      Array.prototype.forEach.call(document.querySelectorAll("#fig-scratch [data-fin]"),function(o){
+        o.setAttribute("aria-pressed",String(o.dataset.fin===fin));
+      });
+      if(read)read.textContent=TXT[fin];
+      draw();
+    });
+  });
+  var cb=document.getElementById("clearScratch");
+  if(cb)cb.addEventListener("click",function(){strokes=[];draw();});
+  if(read)read.textContent=TXT.aniline;
+  draw();
+  redraws.push(draw);
+  window.__scratch={get:function(){return fin;}};
+})();
+
+/* ================= FIGURE 4: ten years ================= */
+(function(){
+  var cv=document.getElementById("wear");if(!cv)return;
+  var yr=0,geo=null,key="";
+  var slider=document.getElementById("years"),lab=document.getElementById("yearLabel"),read=document.getElementById("wearRead");
+  var NOTE=[
+    [1,"Day one. Both look like leather, both feel like leather, and the price is the only thing telling them apart."],
+    [3,"The full-grain has begun to darken where hands and arms rest. The bonded panel has not changed at all."],
+    [5,"Hairline cracks are opening along the flex lines of the bonded panel, starting at the seat front."],
+    [8,"The polyurethane is lifting. Every flake that comes away takes the leather dust with it, and nothing puts it back."],
+    [99,"The bonded panel is down to its woven backing and past repair. The full-grain is at its best, with twenty years left in it."]
+  ];
+  function buildGeo(pw,ph){
+    var r=mulberry32(1234),i,j,cracks=[],peels=[],pores=[],cre=[];
+    for(i=0;i<130;i++){
+      var x=r()*pw,y=r()*ph,len=12+r()*36,ang=(r()<.55?.08:1.5)+(r()-.5)*.85,pts=[{x:x,y:y}];
+      for(j=0;j<6;j++){ang+=(r()-.5)*.85;x+=Math.cos(ang)*len/6;y+=Math.sin(ang)*len/6;pts.push({x:x,y:y});}
+      cracks.push(pts);
+    }
+    for(i=0;i<34;i++){
+      var cx=14+r()*(pw-28),cy=14+r()*(ph-28),rad=5+r()*13,n=8,poly=[];
+      for(j=0;j<n;j++){var a=j/n*6.2832,rd=rad*(.58+r()*.75);poly.push({x:Math.cos(a)*rd,y:Math.sin(a)*rd});}
+      peels.push({poly:poly,cx:cx,cy:cy,rad:rad});
+    }
+    var np=Math.round(pw*ph/130);
+    for(i=0;i<np;i++)pores.push({x:r()*pw,y:r()*ph,r:.45+r()*1.05,a:.17+r()*.3});
+    for(i=0;i<20;i++)cre.push({y0:r()*ph,amp:3+r()*9,fq:.012+r()*.021,ph:r()*6.283});
+    return {cracks:cracks,peels:peels,pores:pores,cre:cre};
+  }
+  function drawFG(c,x,y,pw,ph,t){
+    c.save();rr(c,x,y,pw,ph,3);c.clip();c.translate(x,y);
+    var g=c.createLinearGradient(0,0,pw*.4,ph);
+    g.addColorStop(0,mix("#90602f","#371d0a",t*.92));
+    g.addColorStop(.55,mix("#a87845","#4b2810",t*.92));
+    g.addColorStop(1,mix("#85572c","#2e1807",t*.92));
+    c.fillStyle=g;c.fillRect(0,0,pw,ph);
+    var i,p;
+    for(i=0;i<geo.pores.length;i++){
+      p=geo.pores[i];
+      c.beginPath();c.arc(p.x,p.y,p.r,0,6.2832);
+      c.fillStyle="rgba(38,20,8,"+(p.a*(1-t*.38)).toFixed(3)+")";c.fill();
+    }
+    var nc=Math.min(6,Math.floor(t*10*.7));
+    for(i=0;i<nc;i++){
+      var w2=geo.cre[i],xx;
+      c.beginPath();
+      for(xx=0;xx<=pw;xx+=4)c.lineTo(xx,w2.y0+Math.sin(xx*w2.fq+w2.ph)*w2.amp);
+      c.strokeStyle="rgba(255,228,190,.045)";c.lineWidth=1;c.stroke();
+    }
+    var bg=c.createRadialGradient(pw*.5,ph*.62,2,pw*.5,ph*.62,pw*.42);
+    bg.addColorStop(0,"rgba(255,231,190,"+(.015+.10*t).toFixed(3)+")");
+    bg.addColorStop(1,"rgba(255,235,198,0)");
+    c.fillStyle=bg;c.fillRect(0,0,pw,ph);
+    var sh=c.createLinearGradient(0,0,0,ph);
+    sh.addColorStop(0,"rgba(255,244,222,.09)");sh.addColorStop(.5,"rgba(0,0,0,0)");
+    sh.addColorStop(1,"rgba(0,0,0,.14)");
+    c.fillStyle=sh;c.fillRect(0,0,pw,ph);
+    c.restore();
+    rr(c,x+.5,y+.5,pw-1,ph-1,3);c.strokeStyle="rgba(200,152,47,.3)";c.lineWidth=1;c.stroke();
+  }
+  function drawBonded(c,x,y,pw,ph,years){
+    c.save();rr(c,x,y,pw,ph,3);c.clip();c.translate(x,y);
+    var t=years/10,i,j;
+    var g=c.createLinearGradient(0,0,pw*.4,ph);
+    g.addColorStop(0,mix("#6e4b30","#64503c",t*.5));
+    g.addColorStop(.5,mix("#80573a","#6e5a44",t*.5));
+    g.addColorStop(1,mix("#664529","#5a4835",t*.5));
+    c.fillStyle=g;c.fillRect(0,0,pw,ph);
+    for(var gy=6;gy<ph;gy+=13)for(var gx=6;gx<pw;gx+=13){
+      c.beginPath();c.arc(gx,gy,1,0,6.2832);c.fillStyle="rgba(36,20,9,.34)";c.fill();
+      c.beginPath();c.arc(gx+5,gy+6,.8,0,6.2832);c.fillStyle="rgba(36,20,9,.26)";c.fill();
+    }
+    var shn=c.createLinearGradient(0,0,0,ph);
+    shn.addColorStop(0,"rgba(255,245,226,.14)");shn.addColorStop(.5,"rgba(255,245,226,.02)");
+    shn.addColorStop(1,"rgba(0,0,0,.12)");
+    c.fillStyle=shn;c.fillRect(0,0,pw,ph);
+    var ncr=years<3?0:Math.min(geo.cracks.length,Math.floor((years-3)*18));
+    for(i=0;i<ncr;i++){
+      var pts=geo.cracks[i];
+      c.beginPath();c.moveTo(pts[0].x,pts[0].y);
+      for(j=1;j<pts.length;j++)c.lineTo(pts[j].x,pts[j].y);
+      c.strokeStyle="rgba(26,14,6,.6)";c.lineWidth=.9;c.stroke();
+      c.strokeStyle="rgba(255,236,206,.17)";c.lineWidth=.6;
+      c.save();c.translate(.7,-.7);c.stroke();c.restore();
+    }
+    var npl=years<5?0:Math.min(geo.peels.length,Math.floor((years-5)*3.6));
+    for(i=0;i<npl;i++){
+      var pl=geo.peels[i],grow=clamp((years-5-i*.14)/1.6,0,1);
+      if(grow<=0)continue;
+      c.save();c.translate(pl.cx,pl.cy);c.scale(grow,grow);
+      c.beginPath();c.moveTo(pl.poly[0].x,pl.poly[0].y);
+      for(j=1;j<pl.poly.length;j++)c.lineTo(pl.poly[j].x,pl.poly[j].y);
+      c.closePath();
+      c.fillStyle="#857d6e";c.fill();
+      c.save();c.clip();
+      c.strokeStyle="rgba(255,255,255,.15)";c.lineWidth=1;
+      for(var fx=-pl.rad;fx<pl.rad;fx+=3.4){
+        c.beginPath();c.moveTo(fx,-pl.rad);c.lineTo(fx,pl.rad);c.stroke();
+      }
+      c.strokeStyle="rgba(0,0,0,.14)";
+      for(var fy=-pl.rad;fy<pl.rad;fy+=3.4){
+        c.beginPath();c.moveTo(-pl.rad,fy);c.lineTo(pl.rad,fy);c.stroke();
+      }
+      c.restore();
+      c.beginPath();c.moveTo(pl.poly[0].x,pl.poly[0].y);
+      for(j=1;j<pl.poly.length;j++)c.lineTo(pl.poly[j].x,pl.poly[j].y);
+      c.closePath();
+      c.strokeStyle="rgba(18,10,4,.7)";c.lineWidth=1.4;c.stroke();
+      c.beginPath();c.moveTo(pl.poly[0].x,pl.poly[0].y);
+      for(j=1;j<Math.ceil(pl.poly.length/2);j++)c.lineTo(pl.poly[j].x,pl.poly[j].y);
+      c.strokeStyle="rgba(214,176,132,.75)";c.lineWidth=2.4;c.stroke();
+      c.restore();
+    }
+    c.restore();
+    rr(c,x+.5,y+.5,pw-1,ph-1,3);
+    c.strokeStyle=years>=5?"rgba(155,65,48,.65)":"rgba(241,231,214,.18)";c.lineWidth=1;c.stroke();
+  }
+  function draw(){
+    var f=fit(cv),c=f.ctx,w=f.w,h=f.h;
+    c.clearRect(0,0,w,h);
+    var stacked=w<520,gap=14,labH=22,pw,ph,ax,ay,bx,by;
+    if(stacked){
+      pw=w;ph=(h-gap-labH*2)/2;ax=0;ay=0;bx=0;by=ph+labH+gap;
+    }else{
+      pw=(w-gap)/2;ph=h-labH;ax=0;ay=0;bx=pw+gap;by=0;
+    }
+    var k=Math.round(pw)+"|"+Math.round(ph);
+    if(k!==key){geo=buildGeo(pw,ph);key=k;}
+    drawFG(c,ax,ay,pw,ph,yr/10);
+    drawBonded(c,bx,by,pw,ph,yr);
+    c.textAlign="left";
+    caps(c,ax+1,ay+ph+12,"FULL-GRAIN","rgba(200,152,47,.95)",9);
+    caps(c,bx+1,by+ph+12,"BONDED","rgba(185,110,92,.95)",9);
+    c.textAlign="right";
+    caps(c,ax+pw-1,ay+ph+12,yr<2?"AS BOUGHT":(yr<6?"DARKENING":"PATINA"),"rgba(160,143,120,.9)",9,"right");
+    caps(c,bx+pw-1,by+ph+12,yr<3?"AS BOUGHT":(yr<5?"CRACKING":"DELAMINATING"),"rgba(160,143,120,.9)",9,"right");
+    c.textAlign="left";
+  }
+  function setYr(v){
+    yr=clamp(v,0,10);
+    if(slider)slider.value=String(yr);
+    if(lab)lab.textContent="Year "+(yr%1===0?yr.toFixed(0):yr.toFixed(2).replace(/0$/,""));
+    if(read){for(var i=0;i<NOTE.length;i++){if(yr<NOTE[i][0]){read.textContent=NOTE[i][1];break;}}}
+    draw();
+  }
+  if(slider)slider.addEventListener("input",function(){setYr(parseFloat(slider.value));});
+  setYr(0);
+  redraws.push(draw);
+  window.__wear={get:function(){return yr;},set:setYr};
+})();
+
+/* ---------- resize + webfonts ---------- */
+var rt=0;
+function redrawAll(){for(var i=0;i<redraws.length;i++){try{redraws[i]();}catch(e){}}}
+window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(redrawAll,110);},{passive:true});
+if(window.ResizeObserver){
+  var ro=new ResizeObserver(function(){clearTimeout(rt);rt=setTimeout(redrawAll,110);});
+  Array.prototype.forEach.call(document.querySelectorAll(".fig-frame"),function(el){ro.observe(el);});
+}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redrawAll).catch(function(){});
+
+/* ---------- keep the reader's place across a republish ---------- */
+try{
+  var hot=window.claude&&window.claude.hot;
+  if(hot){
+    hot.snapshot(function(){
+      return {
+        mode:window.__xsec?window.__xsec.get():"full",
+        wipe:window.__grain?window.__grain.get():46,
+        years:window.__wear?window.__wear.get():0
+      };
+    });
+    var boot=function(d){
+      d=d||{};
+      if(d.mode&&window.__xsec)window.__xsec.set(d.mode);
+      if(typeof d.wipe==="number"&&window.__grain)window.__grain.set(d.wipe);
+      if(typeof d.years==="number"&&window.__wear)window.__wear.set(d.years);
+    };
+    hot.ready?hot.ready(boot):boot(hot.data);
+  }
+}catch(e){}
+})();
+</script>
+</body>
+</html>
