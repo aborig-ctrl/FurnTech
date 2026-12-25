@@ -1,0 +1,52 @@
+{
+  "issuer": {
+    "name": "Ab-Original PVC",
+    "short_name": "Aboriginal PV",
+    "address": "Plot 138, Cadastral Zone C16, Idu Industrial Layout, Abuja",
+    "signatory": "",
+    "designation": ""
+  },
+  "client": {
+    "name": "Sample Client Ltd",
+    "project": "Internal doors, Block A",
+    "location": "Lugbe"
+  },
+  "title": "Internal Doors — Supply, Fabrication and Installation",
+  "doc_type": "Doors",
+  "mode": "budgetary",
+  "reference": "",
+  "intro": "Thank you for the opportunity. This budgetary quotation covers the supply, fabrication, transport, supervision and installation of internal doorsets made at our Idu factory.",
+  "scope": [
+    "Flush door leaves in genuine Egger board, edge-banded at Idu",
+    "Frames, architraves, lockset, hinges and seals included",
+    "Transport to site, supervision, installation and final cleaning"
+  ],
+  "show_unit_rate": true,
+  "blank_policy": "tbd",
+  "zero_policy": "included",
+  "vat": {"rate": 0.075, "apply": false},
+  "sections": [
+    {
+      "name": "Doorsets",
+      "lines": [
+        {"ref": "A1", "description": "Flush doorset, supplied and installed", "qty": 13, "unit": "door",
+         "bom": "../data/boms/sample_flush_doorset.csv", "pricing": "../data/pricing/sample.json"},
+        {"ref": "A2", "description": "Bathroom door, moisture-resistant board", "qty": 4, "unit": "door", "rate": 180000}
+      ]
+    },
+    {
+      "name": "Optional extras",
+      "lines": [
+        {"ref": "B1", "description": "Door stoppers", "qty": 17, "unit": "pcs", "rate": 0},
+        {"ref": "B2", "description": "Biometric smart lock upgrade", "qty": 2, "unit": "door"}
+      ]
+    }
+  ],
+  "terms": [
+    "Payment 60% mobilisation, 20% on delivery to site, 20% on completion, per batch.",
+    "Prices exclude VAT.",
+    "Valid for 30 days from the date above."
+  ],
+  "assumptions": ["Openings are ready and plastered before installation."],
+  "exclusions": ["Masonry work and painting of walls."]
+}
